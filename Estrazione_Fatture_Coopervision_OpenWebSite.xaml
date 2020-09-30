@@ -1,0 +1,381 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Open_Web_Site" this:Open_Web_Site.Coopervision_URL="https://coopervision.co.uk/practitioner#" this:Open_Web_Site.in_siteUserName="Alessandro.Cuman@luxottica.com" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="Coopervision_URL" Type="InArgument(x:String)" />
+    <x:Property Name="Time_Period" Type="InArgument(x:String)" />
+    <x:Property Name="Arrey_OrderStatus_Item" Type="InArgument(s:String[])" />
+    <x:Property Name="Port" Type="InArgument(x:Int32)" />
+    <x:Property Name="Server" Type="InArgument(x:String)" />
+    <x:Property Name="E_Mail" Type="InArgument(x:String)" />
+    <x:Property Name="Invoice_PDF_Format" Type="InArgument(x:String)" />
+    <x:Property Name="Password_EMail" Type="InArgument(x:String)" />
+    <x:Property Name="Attempts_Send_EMail" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceDestinatary" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceBody" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSubject" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceCarbonCopy" Type="InArgument(x:String)" />
+    <x:Property Name="In_Invoice_FolderPath" Type="InArgument(x:String)" />
+    <x:Property Name="In_CreditsDestinatary" Type="InArgument(x:String)" />
+    <x:Property Name="In_CreditsBody" Type="InArgument(x:String)" />
+    <x:Property Name="In_CreditsSubject" Type="InArgument(x:String)" />
+    <x:Property Name="In_CreditsCarbonCopy" Type="InArgument(x:String)" />
+    <x:Property Name="In_Credits_FolderPath" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSummaryDestinatary" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSummarySubject" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSummaryBody" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSummaryCarbonCopy" Type="InArgument(x:String)" />
+    <x:Property Name="In_InvoiceSoldTo" Type="InArgument(x:String)" />
+    <x:Property Name="In_CreditsSoldTo" Type="InArgument(x:String)" />
+    <x:Property Name="in_daysBack" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_siteUserName" Type="InArgument(x:String)" />
+    <x:Property Name="in_sitePassword" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="in_tempFolderDir" Type="InArgument(x:String)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>
+    <x:Null />
+  </mva:VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>834.4,3720</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Open_Web_Site_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Security</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Plugin.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Open Web Site" sap:VirtualizedContainerService.HintSize="794.4,3640" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="loginRetries" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="772,52.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Open URL &quot;+ Coopervision_URL]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <ui:OpenBrowser CommunicationMethod="{x:Null}" UiBrowser="{x:Null}" BrowserType="IE" DisplayName="Open Coopervision Site" Hidden="False" sap:VirtualizedContainerService.HintSize="772,3422.4" sap2010:WorkflowViewState.IdRef="OpenBrowser_1" NewSession="True" Private="False" Url="[Coopervision_URL]">
+      <ui:OpenBrowser.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="757.6,3322.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Boolean" Name="Element_Exist" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window" sap:VirtualizedContainerService.HintSize="735.2,22.4" sap2010:WorkflowViewState.IdRef="MaximizeWindow_1" />
+            <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" UiBrowser="{x:Null}" BrowserType="IE" DisplayName="Attach Browser 'Practitio Page'" sap:VirtualizedContainerService.HintSize="735.2,3135.2" sap2010:WorkflowViewState.IdRef="BrowserScope_1" InformativeScreenshot="2304a5a553cef198002020cc29d4da9a" Selector="&lt;html app='*.exe' title='Practitioner site | CooperVision UK' /&gt;" TimeoutMS="120000">
+              <ui:BrowserScope.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Log in" sap:VirtualizedContainerService.HintSize="720.8,2988" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="x:Boolean" Name="TechnicalError" />
+                      <Variable x:TypeArguments="x:Boolean" Name="loginError" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Find_Element workflow" sap:VirtualizedContainerService.HintSize="698.4,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Find_Element.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Selector" xml:space="preserve">&lt;html title='Practitioner site | CooperVision UK' /&gt;&lt;webctrl parentid='block-practitioner-extended-prac-extended-header-login' tag='A' /&gt;
+</InArgument>
+                        <OutArgument x:TypeArguments="x:Boolean" x:Key="Out_Result">[Element_Exist]</OutArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="In_Delay">120000</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <If Condition="[Element_Exist]" sap:VirtualizedContainerService.HintSize="698.4,256.8" sap2010:WorkflowViewState.IdRef="If_3">
+                      <If.Then>
+                        <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Log in botton" sap:VirtualizedContainerService.HintSize="314.4,107.2" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="True">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition OffsetX="46" OffsetY="17" Position="TopLeft" />
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="35edb40cda2f11960e395371d969d587" Selector="&lt;webctrl parentid='block-practitioner-extended-prac-extended-header-login' tag='A' /&gt;" WaitForReady="COMPLETE">
+                              <ui:Target.TimeoutMS>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:Target.TimeoutMS>
+                            </ui:Target>
+                          </ui:Click.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:Click>
+                      </If.Then>
+                    </If>
+                    <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Find_Element workflow" sap:VirtualizedContainerService.HintSize="698.4,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Find_Element.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="In_Selector" xml:space="preserve">&lt;html title='Practitioner site | CooperVision UK' /&gt;&lt;webctrl id='edit-username' tag='INPUT' /&gt;
+</InArgument>
+                        <OutArgument x:TypeArguments="x:Boolean" x:Key="Out_Result">[Element_Exist]</OutArgument>
+                        <InArgument x:TypeArguments="x:Int32" x:Key="In_Delay">120000</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                    <If Condition="[Element_Exist]" sap:VirtualizedContainerService.HintSize="698.4,1500" sap2010:WorkflowViewState.IdRef="If_5">
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="486.4,1350.4" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="464,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Specifying user name &quot; + in_siteUserName]">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:LogMessage>
+                          <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayMS="500" DisplayName="Type E-mail address" EmptyField="False" sap:VirtualizedContainerService.HintSize="464,135.2" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="True" Text="[in_siteUserName]">
+                            <ui:TypeInto.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="cf154b3f5b79ef478c806469feca8a85" Selector="&lt;webctrl id='edit-username' tag='INPUT' /&gt;" WaitForReady="NONE">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                              </ui:Target>
+                            </ui:TypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:TypeInto>
+                          <ui:TypeSecureText DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" Activate="True" ClickBeforeTyping="True" DelayMS="500" DisplayName="Type Secure Text" EmptyField="False" sap:VirtualizedContainerService.HintSize="464,68.8" sap2010:WorkflowViewState.IdRef="TypeSecureText_1" SecureText="[in_sitePassword]" SendWindowMessages="False" SimulateType="True">
+                            <ui:TypeSecureText.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;webctrl id='edit-password' tag='INPUT' /&gt;" WaitForReady="NONE">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                              </ui:Target>
+                            </ui:TypeSecureText.Target>
+                          </ui:TypeSecureText>
+                          <ui:Click DelayBefore="{x:Null}" ClickType="CLICK_SINGLE" DelayMS="1000" DisplayName="Click  Log in botton" sap:VirtualizedContainerService.HintSize="464,107.2" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="True">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition OffsetX="76" OffsetY="20" Position="TopLeft" />
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="6878254869c3a5dc33da2632eea0f3af" Selector="&lt;webctrl id='edit-submit' tag='INPUT' /&gt;" WaitForReady="NONE">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                              </ui:Target>
+                            </ui:Click.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:Click>
+                          <ui:UiElementExists DisplayName="Element Exists 'DIV'" Exists="[loginError]" sap:VirtualizedContainerService.HintSize="464,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                            <ui:UiElementExists.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="7cbefc609b7ad5a8ab5ac9729bd2a798" Selector="&lt;html title='Practitioner site | CooperVision UK' /&gt;&lt;webctrl parentid='modal-content' tag='DIV' aaname='*' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+                            </ui:UiElementExists.Target>
+                          </ui:UiElementExists>
+                          <If Condition="[loginError]" sap:VirtualizedContainerService.HintSize="464,514.4" sap2010:WorkflowViewState.IdRef="If_4">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If.Then>
+                              <Sequence sap:VirtualizedContainerService.HintSize="336.8,364.8" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;LogIn Error CooperVision&quot;]" />
+                                <ui:Click DelayBefore="{x:Null}" ClickType="CLICK_SINGLE" DelayMS="500" DisplayName="Click 'POLYGON  Combined-Shape'" sap:VirtualizedContainerService.HintSize="314.4,107.2" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="True">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="a8adeda6818bb60fb2dc9936b6cf5690" Selector="&lt;html title='Practitioner site | CooperVision UK' /&gt;&lt;webctrl parentid='modalContent' tag='A' aaname='Combined ShapeCreated with Sketch.' class='close' /&gt;" WaitForReady="INTERACTIVE">
+                                      <ui:Target.TimeoutMS>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:Target.TimeoutMS>
+                                    </ui:Target>
+                                  </ui:Click.Target>
+                                </ui:Click>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                    <ui:UiElementExists DisplayName="Element Exists " Exists="[TechnicalError]" sap:VirtualizedContainerService.HintSize="698.4,107.2" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                      <ui:UiElementExists.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="884c49efec74776ffd4a6e1c8512862e" Selector="&lt;html title='Technical Difficulties' /&gt;" TimeoutMS="1500" WaitForReady="INTERACTIVE" />
+                      </ui:UiElementExists.Target>
+                    </ui:UiElementExists>
+                    <If Condition="[TechnicalError or loginError]" sap:VirtualizedContainerService.HintSize="698.4,623.2" sap2010:WorkflowViewState.IdRef="If_1">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="336.8,364.8" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;Fatal login error detected, skipping this account&quot;]" />
+                          <ui:CloseApplication DisplayName="Close Application " sap:VirtualizedContainerService.HintSize="314.4,107.2" sap2010:WorkflowViewState.IdRef="CloseApplication_1">
+                            <ui:CloseApplication.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" InformativeScreenshot="525f361cd832aa06564386477ce508e9" Selector="&lt;wnd app='iexplore.exe' /&gt;" WaitForReady="INTERACTIVE">
+                                <ui:Target.TimeoutMS>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:Target.TimeoutMS>
+                              </ui:Target>
+                            </ui:CloseApplication.Target>
+                          </ui:CloseApplication>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap:VirtualizedContainerService.HintSize="336.8,473.6" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke Coopervision_Order_Status workflow" sap:VirtualizedContainerService.HintSize="314.4,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Coopervision_Order_Status.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="Time_Period">[Time_Period]</InArgument>
+                              <InArgument x:TypeArguments="s:String[]" x:Key="Arrey_OrderStatus_Item">[Arrey_OrderStatus_Item]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="Invoice_PDF_Format">[Invoice_PDF_Format]</InArgument>
+                              <InArgument x:TypeArguments="x:Int32" x:Key="Port">[Port]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="Server">[Server]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="E_Mail">[E_Mail]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="Password">[Password_EMail]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="Attempts_Send_EMail">[Attempts_Send_EMail]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceDestinatary">[In_InvoiceDestinatary]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSubject">[In_InvoiceSubject]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceBody">[In_InvoiceBody]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceCarbon_Copy">[In_InvoiceCarbonCopy]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_CreditsDestinatary">[In_CreditsDestinatary]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_CreditsBody">[In_CreditsBody]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_CreditsSubject">[In_CreditsSubject]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_CreditsCarbon_Copy">[In_CreditsCarbonCopy]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_Credits_FilePath">[In_Credits_FolderPath]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_Invoice_FilePAth">[In_Invoice_FolderPath]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSummaryDestinatary">[In_InvoiceSummaryDestinatary]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSummaryBody">[In_InvoiceSummaryBody]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSummarySubject">[In_InvoiceSummarySubject]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSummaryCarbonCopy">[In_InvoiceSummaryCarbonCopy]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_InvoiceSoldTo">[In_InvoiceSoldTo]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="In_CreditsSoldTo">[In_CreditsSoldTo]</InArgument>
+                              <InArgument x:TypeArguments="x:Int32" x:Key="in_daysBack">[in_daysBack]</InArgument>
+                              <InArgument x:TypeArguments="ss:SecureString" x:Key="in_sitePassword">[in_sitePassword]</InArgument>
+                              <InArgument x:TypeArguments="x:String" x:Key="in_tempFolderDir">[in_tempFolderDir]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:InvokeWorkflowFile ContinueOnError="{x:Null}" DisplayName="Invoke LogOut_From_Coopervision_Site workflow" sap:VirtualizedContainerService.HintSize="314.4,88" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="LogOut_From_Coopervision_Site.xaml">
+                            <ui:InvokeWorkflowFile.Arguments>
+                              <InArgument x:TypeArguments="x:String" x:Key="Coopervision_URL">[Coopervision_URL]</InArgument>
+                            </ui:InvokeWorkflowFile.Arguments>
+                          </ui:InvokeWorkflowFile>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="314.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Info" Message="[&quot;End Process&quot;]" />
+                        </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:BrowserScope.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:BrowserScope>
+          </Sequence>
+        </ActivityAction>
+      </ui:OpenBrowser.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:OpenBrowser>
+  </Sequence>
+</Activity>
